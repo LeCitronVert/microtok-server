@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- What the game and the server share. No Godot, no NuGet package, no reflection (consoles compile ahead of time). -->
+  <PropertyGroup>
+    <RootNamespace>Microtok.Core</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- Godot's own configurations. -->
+    <Configurations>Debug;Release;ExportDebug;ExportRelease</Configurations>
+    <Optimize Condition=" '$(Configuration)' == 'ExportRelease' ">true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="blocklist.txt" LogicalName="blocklist.txt" />
+  </ItemGroup>
+</Project>

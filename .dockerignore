@@ -1,0 +1,8 @@
+# Everything but what the server needs.
+*
+!Directory.Build.props
+!core
+!server
+**/bin
+**/obj
+**/data

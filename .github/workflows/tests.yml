@@ -1,0 +1,31 @@
+# Runs the tests, then checks that the server's image builds, starts and answers.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - run: dotnet test tests/Microtok.Tests.csproj
+
+      - name: Build and start the image
+        run: docker compose up -d --build --wait && curl -fsS http://127.0.0.1:8090/api/v1/info
+
+      - name: Show the server's log
+        if: failure()
+        run: docker compose logs

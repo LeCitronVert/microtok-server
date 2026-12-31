@@ -1,0 +1,17 @@
+# Settings come from .env (see .env.example), all optional:
+#   docker compose up -d --build
+name: microtok
+services:
+  microtok:
+    image: microtok-server:latest
+    build: .
+    restart: unless-stopped
+    # Plain HTTP, for this machine only: put it behind the reverse proxy that has your certificate.
+    ports: ["127.0.0.1:${MICROTOK_PORT:-8090}:8080"]
+    environment:
+      MICROTOK_NAME: ${MICROTOK_NAME:-A Microtok server}
+      MICROTOK_MOTD: ${MICROTOK_MOTD:-}
+      MICROTOK_PUBLISHING: ${MICROTOK_PUBLISHING:-open}
+      MICROTOK_APPROVAL: ${MICROTOK_APPROVAL:-off}
+    volumes: ["data:/data"]
+volumes: { data: {} }
